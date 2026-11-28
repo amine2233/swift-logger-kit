@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/refs/heads/main/marketplace/marketplace.schema.json",
+  "name": "logger-kit-skill",
+  "version": "1.1.0",
+  "owner": {
+    "name": "Amine BENSALAH",
+    "email": "amine.bensalah@intech-consulting.fr"
+  },
+  "metadata": {
+    "description": "Expert LoggerKit to log messages."
+  },
+  "plugins": [
+    {
+      "name": "logger-kit-expert",
+      "description": "Expert LoggerKit to log messages.",
+      "repository": "https://gitlab.com/intech-consulting-app/swift-packages/logger-kit",
+      "version": "1.1.0",
+      "author": {
+        "name": "Amine BENSALAH",
+        "email": "amine.bensalah@intech-consulting.fr"
+      },
+      "license": "RESTRICTED",
+      "category": "development",
+      "keywords": [
+        "swift",
+        "ios",
+        "macos",
+        "apple",
+        "linux",
+        "logging",
+        "log",
+        "logger",
+        "loggerkit",
+        "logdestination",
+        "logentry",
+        "loglevel",
+        "logrule",
+        "logformatter",
+        "logmessage",
+        "logcapture",
+        "logstore",
+        "logconsole",
+        "logfile",
+        "logsyslog",
+        "logstderr",
+        "logrules",
+        "logformatters",
+        "logcapture",
+        "observability"
+      ],
+      "tags": [
+        "swift",
+        "logging",
+        "ios",
+        "macos",
+        "apple",
+        "linux",
+        "cli",
+        "observability"
+      ],
+      "source": "./"
+    }
+  ]
+}
