@@ -1,0 +1,25 @@
+{
+    "name": "LoggerKit",
+    "image": "swift:latest",
+
+    // Give the Linux build cache its own volume so it never mixes with
+    // the macOS .build artifacts on the host.
+    "mounts": [
+        "source=logger-kit-linux-build,target=${containerWorkspaceFolder}/.build,type=volume"
+    ],
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                // Swift language support + integrated test runner
+                "sswg.swift-lang"
+            ],
+            "settings": {
+                "swift.backgroundCompilation": false
+            }
+        }
+    },
+
+    // Resolve dependencies once the container is created.
+    "postCreateCommand": "swift package resolve"
+}
