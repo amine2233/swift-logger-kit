@@ -1,3 +1,12 @@
+# 1.0.0 (2026-11-28)
+
+
+## Features
+
+
+* add templates biolerpath ([50b58a2](https://github.com/amine2233/swift-logger-kit/commit/50b58a23adce8192ecac6b7299fa23d9fd582932))
+
+
 # [1.1.0](https://gitlab.com/intech-consulting-app/swift-packages/logger-kit/compare/1.0.1...1.1.0) (2026-03-03)
 
 
