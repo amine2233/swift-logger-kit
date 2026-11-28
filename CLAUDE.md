@@ -26,66 +26,60 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Toolchain Setup
 
-This project uses **mise** and **Makefile** to manage tools and **Mint** to run Swift CLI tools.
+This project uses **mise** to install tools and run tasks. `mise.toml` is the single source of truth for local
+commands and for CI ([amine2233/ci-shared](https://github.com/amine2233/ci-shared) only runs `mise run <task>`).
 
 ```sh
-make mise_install    # Install mise-managed tools (mint 0.17.5)
-make mint_bootstrap  # Bootstrap Mint and install all tools from Mintfile
+mise install  # Install executor and assay
 ```
 
-Mint tools in use (via `Mintfile`):
-
-* `executor` wraps swift build, test, linting, formatting, docc
-* `gitlab-cli` manages GitLab labels
+* `assay` formats and lints the code
+* `executor` runs coverage, DocC, PR title checks and semantic-release
 
 ## Common Commands
 
 ```sh
-make build           # swift build (via executor)
-make test            # Run tests with coverage (executor swift test + coverage report)
-make format          # Format Swift source files
-make check_format    # Format then assert no git diff (used in CI)
-make check_code      # Run code linter on ./Sources
-make check_documentation  # Run documentation linter on ./Sources
-make build_documentation  # Build DocC documentation for iOS
+mise run build                 # swift build
+mise run test                  # swift test (macOS and Linux)
+mise run test-coverage         # Tests with coverage report (macOS)
+mise run test-ios              # Tests on an iPhone simulator
+mise run build-platforms       # Build for iOS, tvOS, watchOS, visionOS and macOS
+mise run format                # Format Swift source files
+mise run check_format          # Format then assert no git diff
+mise run lint                  # check_code + check_documentation on ./Sources
+mise run build_documentations  # Build DocC documentation into ./public
+mise run release --dry-run     # Preview the next semantic release
 ```
 
-Run tests directly (no mise/Mint required):
+Run tests directly:
 
 ```sh
 swift test
 swift test --filter LoggerKitTests/${FileName}  # Run specific test file
-```
-
-Linux/Docker equivalents:
-
-```sh
-make test_linux      # swift test directly
-make test_docker     # swift test inside swift:latest Docker image
+docker run --rm -v "$PWD:/src" -w /src swift:6.0 swift test  # Linux
 ```
 
 ## Code Style
 
-* `make format ` to format code with `SwiftFormat`
-* `make check_documentation` to lint code to see if all public API has DocC comments using.
-* `make check_code` to lint code with `SwiftLint` (currently configured with default rules).
-* `mise run tasks.markdown-lint` Markdown files should not exceed 190 characters per line and should under 500 lines.
-* `mise run tasks.markdown-lint-fiw` to automatically fix markdown linting issues.
-
+* `mise run format` to format code with `SwiftFormat`
+* `mise run check_documentation` to check that all public API has DocC comments.
+* `mise run check_code` to lint code with `SwiftLint` (rules in `.swiftlint.yml`).
+* `mise run markdown-lint`: Markdown files should not exceed 190 characters per line and should be under 500 lines.
+* `mise run markdown-lint-fix` to automatically fix markdown linting issues.
 
 ## Environment
 
-Copy `.envrc.dist` to `.envrc` and fill in `GITLAB_API_TOKEN`.
+Local secrets go in `.env.local` (git-ignored, loaded by `mise.toml`).
 
 ## New Code Checklist
 
 * Create a new branch from `main` with the naming convention `${feature/chore/fix/docs}/description`.
 * Implement the feature with proper documentation and tests.
-* When you finish the implementation user `make check_code` and `make check_documentation` to ensure code quality and documentation standards are met.
-* When you finish the implementation, run `make test` and `make test_docker` to ensure tests pass in both local and Linux environments.
+* When you finish the implementation run `mise run lint` to ensure code quality and documentation standards are met.
+* When you finish the implementation, run `mise run test` and the Linux Docker test to ensure tests pass in both local and Linux environments.
 * Ensure all tests pass and code is formatted before creating a commit.
 
-### Git & MR's
+### Git & PRs
 
 * Never mention AI co-authoring in commits or PRs
 * Branch naming: `feature/description` for new features.

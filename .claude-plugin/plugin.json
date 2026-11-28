@@ -6,7 +6,7 @@
     "name": "Amine BENSALAH",
     "email": "amine.bensalah@proton.me"
   },
-  "repository": "https://gitlab.com/intech-consulting-app/swift-packages/logger-kit",
+  "repository": "https://github.com/amine2233/swift-logger-kit",
   "license": "RESTRICTED",
   "keywords": [
     "swift",

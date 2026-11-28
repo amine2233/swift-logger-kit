@@ -17,6 +17,8 @@ jobs:
     with:
       macos-runner: macos-15
       enable-linux: true
+      # Swift ships preinstalled on ubuntu-24.04; executor also needs its libxml2.so.2.
+      linux-runner: ubuntu-24.04
       enable-lint: true
       enable-coverage: false
       enable-title-check: true

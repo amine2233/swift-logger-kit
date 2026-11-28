@@ -25,13 +25,13 @@ LoggerKit provides a thin, type-safe layer on top of swift-log. Register one or 
 // Package.swift
 dependencies: [
     .package(
-        url: "https://gitlab.com/intech-consulting-app/swift-packages/logger-kit.git",
+        url: "https://github.com/amine2233/swift-logger-kit.git",
         from: "1.1.0"
     )
 ],
 targets: [
     .target(name: "App", dependencies: [
-        .product(name: "LoggerKit", package: "logger-kit")
+        .product(name: "LoggerKit", package: "swift-logger-kit")
     ])
 ]
 ```
@@ -42,13 +42,13 @@ targets: [
 // Package.swift
 dependencies: [
     .package(
-        url: "https://gitlab.com/intech-consulting-app/swift-packages/logging-kit-syslog.git",
+        url: "https://github.com/amine2233/swift-logger-kit.git",
         from: "1.1.0"
     )
 ],
 targets: [
     .target(name: "App", dependencies: [
-        .product(name: "LoggerKitSyslog", package: "logging-kit-syslog")
+        .product(name: "LoggerKitSyslog", package: "swift-logger-kit")
     ])
 ]
 ```
@@ -59,13 +59,13 @@ targets: [
 // Package.swift
 dependencies: [
     .package(
-        url: "https://gitlab.com/intech-consulting-app/swift-packages/logging-kit-stderr.git",
+        url: "https://github.com/amine2233/swift-logger-kit.git",
         from: "1.1.0"
     )
 ],
 targets: [
     .target(name: "App", dependencies: [
-        .product(name: "LoggerKitStderr", package: "logging-kit-stderr")
+        .product(name: "LoggerKitStderr", package: "swift-logger-kit")
     ])
 ]
 ```
