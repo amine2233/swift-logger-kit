@@ -26,7 +26,7 @@ LoggerKit provides a thin, type-safe layer on top of swift-log. Register one or 
 dependencies: [
     .package(
         url: "https://github.com/amine2233/swift-logger-kit.git",
-        from: "1.1.0"
+        from: "1.0.0"
     )
 ],
 targets: [
@@ -43,7 +43,7 @@ targets: [
 dependencies: [
     .package(
         url: "https://github.com/amine2233/swift-logger-kit.git",
-        from: "1.1.0"
+        from: "1.0.0"
     )
 ],
 targets: [
@@ -60,7 +60,7 @@ targets: [
 dependencies: [
     .package(
         url: "https://github.com/amine2233/swift-logger-kit.git",
-        from: "1.1.0"
+        from: "1.0.0"
     )
 ],
 targets: [
